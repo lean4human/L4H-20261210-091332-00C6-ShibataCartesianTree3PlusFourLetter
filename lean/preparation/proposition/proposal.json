@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a one-sided infinite word on $\\Sigma_4$ in which every pair of consecutive factors of the same length $h\\ge 3$ has different Cartesian-tree shapes?\n\n$$\n\\exists w:\\mathbb N\\to\\Sigma_4,\\quad\n\\forall i,h\\in\\mathbb N,\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne\\operatorname{CT}(w[i+h..i+2h)).\n$$\n\nThe threshold is on the half-length. The forbidden factors have total length $2h\\ge 6$.",
+      "id": "quaternary-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ w : Nat → Fin 4, ∀ i h : Nat, 3 ≤ h →\n    ShibataQuaternaryCartesian.shape (ShibataQuaternaryCartesian.factor w i h) ≠\n      ShibataQuaternaryCartesian.shape (ShibataQuaternaryCartesian.factor w (i + h) h)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Sigma_4=\\{0<1<2<3\\}$ and let $w[i..j)$ denote the factor at positions $i,\\ldots,j-1$ of a word indexed by $\\mathbb N=\\{0,1,\\ldots\\}$.",
+      "id": "alphabet-and-factors",
+      "lean_fragment": "def ShibataQuaternaryCartesian.factor\n    (w : Nat → Fin 4) (start length : Nat) : List (Fin 4) :=\n  List.ofFn (fun offset : Fin length => w (start + offset.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\operatorname{CT}$ of the empty word to be the empty tree. For a nonempty word choose the leftmost occurrence of its minimum as the root, and recursively form the left and right subtrees from the factors before and after that position. Compare the resulting ordered binary tree shapes with the original letter labels erased.",
+      "id": "ordered-cartesian-shape",
+      "lean_fragment": "inductive ShibataQuaternaryCartesian.Shape where\n  | empty\n  | node (left right : ShibataQuaternaryCartesian.Shape)\nderiving DecidableEq\n\n/-- The minimum letter and its leftmost index in a nonempty list. -/\nprivate def ShibataQuaternaryCartesian.leftmostMinimum :\n    Fin 4 → List (Fin 4) → Fin 4 × Nat\n  | headLetter, [] => (headLetter, 0)\n  | headLetter, nextLetter :: rest =>\n      let (letter, index) := ShibataQuaternaryCartesian.leftmostMinimum nextLetter rest\n      if headLetter ≤ letter then (headLetter, 0) else (letter, index + 1)\n\n/-- The initial fuel is the factor length and decreases at each split. -/\nprivate def ShibataQuaternaryCartesian.shapeWithFuel :\n    Nat → List (Fin 4) → ShibataQuaternaryCartesian.Shape\n  | 0, _ => ShibataQuaternaryCartesian.Shape.empty\n  | Nat.succ _, [] => ShibataQuaternaryCartesian.Shape.empty\n  | Nat.succ fuel, headLetter :: rest =>\n      let letters := headLetter :: rest\n      let root := (ShibataQuaternaryCartesian.leftmostMinimum headLetter rest).2\n      ShibataQuaternaryCartesian.Shape.node\n        (ShibataQuaternaryCartesian.shapeWithFuel fuel (letters.take root))\n        (ShibataQuaternaryCartesian.shapeWithFuel fuel (letters.drop (root + 1)))\n\ndef ShibataQuaternaryCartesian.shape\n    (letters : List (Fin 4)) : ShibataQuaternaryCartesian.Shape :=\n  ShibataQuaternaryCartesian.shapeWithFuel letters.length letters",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1988112bbf36baa3b9f4acf96b659ab71b1d91e0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the existence question for a single one-sided infinite word. It represents each adjacent half by a finite factor and compares ordered, unlabeled Cartesian-tree shapes.",
+      "credit": "Hiroki Shibata, Takuya Mieno, Dominik Köppl and Shunsuke Inenaga identify the open cell in Table 1 of arXiv:2607.00674v2. Table 2 links it conditionally to their ternary experimental conjecture. Reference [8] credits Park, Amir, Landau and Park for Cartesian-tree equivalence.",
+      "motivation": "The four-letter cell asks whether four ordered letters suffice to avoid all adjacent pairs of equal Cartesian-tree shape from total length six onward.",
+      "statement": "Does there exist a one-sided infinite word on $\\Sigma_4$ in which every pair of consecutive factors of the same length $h\\ge 3$ has different Cartesian-tree shapes?\n\n$$\n\\exists w:\\mathbb N\\to\\Sigma_4,\\quad\n\\forall i,h\\in\\mathbb N,\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne\\operatorname{CT}(w[i+h..i+2h)).\n$$\n\nThe threshold is on the half-length. The forbidden factors have total length $2h\\ge 6$.",
+      "title": "Does an infinite 3+-Cartesian-tree-square-free word exist over four letters?"
+    },
+    "zh": {
+      "contribution": "冻结目标固定一个单侧无穷词的存在性，对每个起点和半长至少为三的相邻等长因子比较有左右顺序且无字母标签的笛卡尔树形。",
+      "credit": "Hiroki Shibata、Takuya Mieno、Dominik Köppl 和 Shunsuke Inenaga 在 arXiv:2607.00674v2 表 1 标出此开放格。表 2 将该格与他们的三元实验猜测作条件性关联。笛卡尔树等价依文献 [8] 归于 Park、Amir、Landau 和 Park。",
+      "motivation": "此题询问四个有序字母是否足以在一个单侧无穷词中避开总长至少为六的全部笛卡尔树平方。",
+      "statement": "是否存在 $\\Sigma_4$ 上的单侧无穷词，使其中每对相邻且等长的因子在半长 $h\\ge 3$ 时都有不同的笛卡尔树形？\n\n$$\n\\exists w:\\mathbb N\\to\\Sigma_4,\\quad\n\\forall i,h\\in\\mathbb N,\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne\\operatorname{CT}(w[i+h..i+2h)).\n$$\n\n阈值限制的是半长。被禁止的因子总长为 $2h\\ge 6$。",
+      "title": "四元字母表上是否存在无限 3+ 笛卡尔树平方自由词？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091332-00C6-ShibataCartesianTree3PlusFourLetter",
+  "review_scope": {
+    "boundary_cases": "The first admissible test is i = 0 and h = 3, comparing positions zero through two with positions three through five. Adjacent halves are disjoint, and the tree routine returns the empty tree on an empty list and takes the leftmost minimum on a tie.",
+    "correspondence": {
+      "conclusion": "There is a single infinite word whose adjacent length-h factors have unequal ordered Cartesian-tree shapes for all starts and all half-lengths h at least three.",
+      "correspondence": "In wishpool_target_prop the existential word is outside both universal quantifiers. The factor calls at i and i + h implement the two half-open factors, and the inequality directly expresses avoidance of a Cartesian-tree square.",
+      "definitions": "The four ordered letters are represented by Fin 4. Finite factors are built from increasing offsets in the indicated half-open interval. The ordered Cartesian-tree shape uses the leftmost minimum and erases the original letter at each node.",
+      "hypotheses": "The word is indexed by natural numbers. For every start i the two factors are consecutive and each has length h. The only numerical restriction on those factors is the lower bound 3 ≤ h.",
+      "reviewer": "site-review-ipSU0DNSwAe6M4a7Wqa5it8VeNZDyjUTSGw3GktZy7s",
+      "scope": "The target is the positive existence proposition for the four-letter cell. Table 2 gives a conditional implication from its experimental ternary conjecture by an order-preserving inclusion of alphabets.",
+      "source_statement": "Table 1 of arXiv:2607.00674v2, PDF page 2, explicitly marks the Cartesian-tree equivalence cell at σ = 4 and ℓ = 3 as open. Section 2 and the Table 2 caption identify the positive proposition as existence of an infinite word."
+    },
+    "dependencies": "The target imports Mathlib and defines its factors and Cartesian-tree shapes locally. The recorded binary avoidance theorem assumes half-length at least four and leaves the length-six factors of the present target unaddressed.",
+    "domains": "Nat indexes a one-sided infinite word starting at zero. Fin 4 is the ordered four-letter alphabet, and Fin length enumerates the offsets of a finite factor. The wording over an alphabet allows unused letters, as in the implications between alphabet sizes in Table 2.",
+    "nonvacuity": "The test at i = 0 and h = 3 is always defined, and a constant word fails it because the two lists and their shapes coincide. This checks the content of the avoidance condition while leaving existence open.",
+    "preparer": "site-publication-1988112bbf36baa3b9f4acf96b659ab71b1d91e0",
+    "reviewer": "site-review-ipSU0DNSwAe6M4a7Wqa5it8VeNZDyjUTSGw3GktZy7s",
+    "source_sha256": "8031866de1155bc9c1b4a0c93f8c2d743cc35227c3131f1d9d39ecfee07e161f",
+    "target_digest": "73f5b592acdae86d156c785a9026a0c2348374c3e3eeb9b34badb93b3478689c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hiroki Shibata",
+      "Takuya Mieno",
+      "Dominik Köppl",
+      "Shunsuke Inenaga"
+    ],
+    "locator": "arXiv:2607.00674v2, Table 1, Cartesian-Tree Equivalence, σ = 4 and ℓ = 3 (PDF p. 2). Table 2 traces the cell to the σ = 3 experiment (PDF p. 11).",
+    "path": "README.md",
+    "prior_credit": "Shibata, Mieno, Köppl, and Inenaga explicitly mark the quaternary cell as open with a question mark in Table 1. An order-preserving injection from three letters to four keeps every minimum position and every shape, so the ternary existence conjecture in Table 2 implies this target. The quaternary dash records this conditional implication.",
+    "revision": "1988112bbf36baa3b9f4acf96b659ab71b1d91e0",
+    "sha256": "8031866de1155bc9c1b4a0c93f8c2d743cc35227c3131f1d9d39ecfee07e161f"
+  },
+  "source_digest": "8031866de1155bc9c1b4a0c93f8c2d743cc35227c3131f1d9d39ecfee07e161f",
+  "sources": {
+    "README.md": {
+      "sha256": "8031866de1155bc9c1b4a0c93f8c2d743cc35227c3131f1d9d39ecfee07e161f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An unlabeled binary tree with ordered left and right children. -/\ninductive ShibataQuaternaryCartesian.Shape where\n  | empty\n  | node (left right : ShibataQuaternaryCartesian.Shape)\nderiving DecidableEq\n\n/-- The minimum letter and its leftmost index in a nonempty list. -/\nprivate def ShibataQuaternaryCartesian.leftmostMinimum :\n    Fin 4 → List (Fin 4) → Fin 4 × Nat\n  | headLetter, [] => (headLetter, 0)\n  | headLetter, nextLetter :: rest =>\n      let (letter, index) := ShibataQuaternaryCartesian.leftmostMinimum nextLetter rest\n      if headLetter ≤ letter then (headLetter, 0) else (letter, index + 1)\n\n/-- The initial fuel is the factor length and decreases at each split. -/\nprivate def ShibataQuaternaryCartesian.shapeWithFuel :\n    Nat → List (Fin 4) → ShibataQuaternaryCartesian.Shape\n  | 0, _ => ShibataQuaternaryCartesian.Shape.empty\n  | Nat.succ _, [] => ShibataQuaternaryCartesian.Shape.empty\n  | Nat.succ fuel, headLetter :: rest =>\n      let letters := headLetter :: rest\n      let root := (ShibataQuaternaryCartesian.leftmostMinimum headLetter rest).2\n      ShibataQuaternaryCartesian.Shape.node\n        (ShibataQuaternaryCartesian.shapeWithFuel fuel (letters.take root))\n        (ShibataQuaternaryCartesian.shapeWithFuel fuel (letters.drop (root + 1)))\n\ndef ShibataQuaternaryCartesian.shape\n    (letters : List (Fin 4)) : ShibataQuaternaryCartesian.Shape :=\n  ShibataQuaternaryCartesian.shapeWithFuel letters.length letters\n\ndef ShibataQuaternaryCartesian.factor\n    (w : Nat → Fin 4) (start length : Nat) : List (Fin 4) :=\n  List.ofFn (fun offset : Fin length => w (start + offset.val))\n\ndef wishpool_target_prop : Prop :=\n  ∃ w : Nat → Fin 4, ∀ i h : Nat, 3 ≤ h →\n    ShibataQuaternaryCartesian.shape (ShibataQuaternaryCartesian.factor w i h) ≠\n      ShibataQuaternaryCartesian.shape (ShibataQuaternaryCartesian.factor w (i + h) h)\n",
+    "state": "preparing",
+    "target_digest": "73f5b592acdae86d156c785a9026a0c2348374c3e3eeb9b34badb93b3478689c"
+  },
+  "target_id": "proposition"
+}
