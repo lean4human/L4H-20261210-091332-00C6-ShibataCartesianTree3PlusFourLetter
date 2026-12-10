@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At h = 3 and i = 0 the rule checks the factors at positions zero through two and three through five. Half-lengths below three fall outside the avoidance requirement.",
+      "clause": "quaternary-existence",
+      "conclusion": "The two shapes must be unequal at each admissible pair. The corresponding disproof obligation is the negation of this one existential proposition, as stated in the frozen README.",
+      "definitions": "A Cartesian-tree square is the concatenation of two consecutive equal-length factors whose ordered Cartesian-tree shapes coincide. The target uses the factor and shape operations on each half.",
+      "dependencies": "Section 2 supplies the threshold convention. The Lean definition relies on the locally defined factor and shape, and Mathlib provides the standard list and finite index types.",
+      "hypotheses": "The guard 3 ≤ h implements the source convention |uv| ≥ 2ℓ with ℓ = 3 and |u| = |v| = h. The second factor begins at i + h.",
+      "nonvacuity": "Every index has letters in both factors. A constant word is a concrete candidate that fails the admissible h = 3 comparison because both factors coincide.",
+      "quantifiers": "One particular function w from Nat to Fin 4 must work for every pair i and h of natural numbers after the length guard, as in existence of an infinite word avoiding every forbidden factor.",
+      "scope_and_credit": "Shibata, Mieno, Köppl and Inenaga mark precisely σ = 4 and ℓ = 3 open in Table 1. Table 2 carries the ternary experimental conjecture over conditionally to the four-letter cell.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero selects the first position, and offset h − 1 selects the final position in each half. A zero-length factor is empty and is excluded from the comparisons by the guard.",
+      "clause": "alphabet-and-factors",
+      "conclusion": "With arguments i and i + h at length h, the factors occupy [i,i+h) and [i+h,i+2h), giving exactly the two index intervals in the README formula.",
+      "definitions": "The entries of Fin 4 are the ordered positions 0, 1, 2 and 3. List.ofFn sends offsets 0 through length − 1 in order to the letters w (start + offset).",
+      "dependencies": "The factor uses Nat, Fin and List.ofFn. Its only inputs are the word, start and length, and it preserves the order of positions within the selected interval.",
+      "hypotheses": "The finite factors ask only for indices in Nat. A half-open factor w[i..j) in the original notation is represented by start i and length j − i when j is at least i.",
+      "nonvacuity": "At h = 3 the factor has exactly three entries for every start. Fin 4 is inhabited and starting at index zero is permitted.",
+      "quantifiers": "The factor operation is defined for every w : Nat → Fin 4 and all natural starts and lengths. Its use in the target ranges over all starts and applies the lower bound to the length.",
+      "scope_and_credit": "The half-open indexing follows Section 2 of Shibata and coauthors. The numeric names for the letters fix an order-isomorphic four-letter alphabet for the specified table cell.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has the empty tree as its shape. A singleton has a root and two empty subtrees. In a two-letter tie the first letter is selected, so the second lies in the right subtree.",
+      "clause": "ordered-cartesian-shape",
+      "conclusion": "The recursive result gives exactly the ordered shape obtained by splitting before and after the leftmost minimum. The target compares the resulting shapes for structural inequality.",
+      "definitions": "The minimum routine finds the leftmost minimum by keeping the head on a tie. The tree constructor preserves the left and right subtrees as distinct arguments and carries no letter labels.",
+      "dependencies": "The shape routine uses the finite alphabet order, list take and drop, and recursion on natural fuel. Each subtree length is at most the remaining fuel, so positive subtree length implies positive fuel.",
+      "hypotheses": "A nonempty list is split at an index within the list returned by leftmostMinimum. The initial recursion fuel equals its length, and each subtree is strictly shorter than the list being split.",
+      "nonvacuity": "The routine distinguishes the left-chain shape of a descending pair from the right-chain shape of a tied pair. This confirms that the ordered shape comparison keeps information about the split.",
+      "quantifiers": "The shape operation applies to every finite list of letters. It is evaluated on each of the two factors for every admissible start and half-length in the target.",
+      "scope_and_credit": "The paper attributes Cartesian-tree equivalence to Park, Amir, Landau and Park in reference [8]. Their archived abstract identifies equality of Cartesian trees, and the recorded binary implementation corroborates the leftmost-minimum convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75faa38a6aba57c8140ce85b38f1a8cdcc899ac8d374feed3e762b5dd88f10f0",
+  "repository": "lean4human/L4H-20261210-091332-00C6-ShibataCartesianTree3PlusFourLetter",
+  "reviewer_operation": "site-review-ipSU0DNSwAe6M4a7Wqa5it8VeNZDyjUTSGw3GktZy7s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Table 1 at σ = 4 and ℓ = 3 fixes the one open existence cell. Section 2 supplies the half-open factors and the threshold on total length. The frozen definition and review cover the four-letter domain, the zero-based indexing, the ordered Cartesian-tree shape with leftmost tie-breaking, and the inequality at every start and eligible half-length. Table 2 supplies the conditional ternary relationship. Its other cells and the repetition-threshold questions in Section 5 have different statement scopes.",
+  "source_digest": "8031866de1155bc9c1b4a0c93f8c2d743cc35227c3131f1d9d39ecfee07e161f",
+  "target_id": "proposition"
+}
