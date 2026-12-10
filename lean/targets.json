@@ -24,6 +24,30 @@
           "value": "肯定答案将说明四个有序字母足以避开半长至少为三的所有笛卡尔树平方。否定答案将通过保序重标记同时排除三元字母表上的见证词。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible test is i = 0 and h = 3, comparing positions zero through two with positions three through five. Adjacent halves are disjoint, and the tree routine returns the empty tree on an empty list and takes the leftmost minimum on a tie.",
+        "correspondence": {
+          "conclusion": "There is a single infinite word whose adjacent length-h factors have unequal ordered Cartesian-tree shapes for all starts and all half-lengths h at least three.",
+          "correspondence": "In wishpool_target_prop the existential word is outside both universal quantifiers. The factor calls at i and i + h implement the two half-open factors, and the inequality directly expresses avoidance of a Cartesian-tree square.",
+          "definitions": "The four ordered letters are represented by Fin 4. Finite factors are built from increasing offsets in the indicated half-open interval. The ordered Cartesian-tree shape uses the leftmost minimum and erases the original letter at each node.",
+          "hypotheses": "The word is indexed by natural numbers. For every start i the two factors are consecutive and each has length h. The only numerical restriction on those factors is the lower bound 3 ≤ h.",
+          "reviewer": "site-review-ipSU0DNSwAe6M4a7Wqa5it8VeNZDyjUTSGw3GktZy7s",
+          "scope": "The target is the positive existence proposition for the four-letter cell. Table 2 gives a conditional implication from its experimental ternary conjecture by an order-preserving inclusion of alphabets.",
+          "source_statement": "Table 1 of arXiv:2607.00674v2, PDF page 2, explicitly marks the Cartesian-tree equivalence cell at σ = 4 and ℓ = 3 as open. Section 2 and the Table 2 caption identify the positive proposition as existence of an infinite word."
+        },
+        "dependencies": "The target imports Mathlib and defines its factors and Cartesian-tree shapes locally. The recorded binary avoidance theorem assumes half-length at least four and leaves the length-six factors of the present target unaddressed.",
+        "domains": "Nat indexes a one-sided infinite word starting at zero. Fin 4 is the ordered four-letter alphabet, and Fin length enumerates the offsets of a finite factor. The wording over an alphabet allows unused letters, as in the implications between alphabet sizes in Table 2.",
+        "evidence": {
+          "audit_sha256": "c5ccb09c45b2a67210ebd554cb7a33f7c03bec9aa07ca2a2ce05f418f36f0600",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75faa38a6aba57c8140ce85b38f1a8cdcc899ac8d374feed3e762b5dd88f10f0"
+        },
+        "nonvacuity": "The test at i = 0 and h = 3 is always defined, and a constant word fails it because the two lists and their shapes coincide. This checks the content of the avoidance condition while leaving existence open.",
+        "preparer": "site-publication-1988112bbf36baa3b9f4acf96b659ab71b1d91e0",
+        "reviewer": "site-review-ipSU0DNSwAe6M4a7Wqa5it8VeNZDyjUTSGw3GktZy7s",
+        "source_sha256": "8031866de1155bc9c1b4a0c93f8c2d743cc35227c3131f1d9d39ecfee07e161f",
+        "target_digest": "73f5b592acdae86d156c785a9026a0c2348374c3e3eeb9b34badb93b3478689c"
+      },
       "source": {
         "authors": [
           "Hiroki Shibata",
@@ -37,7 +61,7 @@
         "revision": "1988112bbf36baa3b9f4acf96b659ab71b1d91e0",
         "sha256": "8031866de1155bc9c1b4a0c93f8c2d743cc35227c3131f1d9d39ecfee07e161f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73f5b592acdae86d156c785a9026a0c2348374c3e3eeb9b34badb93b3478689c"
     }
   }
