@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091332-00C6-ShibataCartesianTree3PlusFourLetter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a one-sided infinite word on $\\Sigma_4$ in which every pair of consecutive factors of the same length $h\\ge 3$ has different Cartesian-tree shapes?\n\n$$\n\\exists w:\\mathbb N\\to\\Sigma_4,\\quad\n\\forall i,h\\in\\mathbb N,\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne\\operatorname{CT}(w[i+h..i+2h)).\n$$\n\nThe threshold is on the half-length. The forbidden factors have total length $2h\\ge 6$.",
+          "title": "Does an infinite 3+-Cartesian-tree-square-free word exist over four letters?",
+          "value": "A positive answer would show that four ordered letters suffice to avoid every Cartesian-tree square with half-length at least three. A negative answer would also rule out a ternary witness by order-preserving relabeling."
+        },
+        "zh": {
+          "statement": "是否存在 $\\Sigma_4$ 上的单侧无穷词，使其中每对相邻且等长的因子在半长 $h\\ge 3$ 时都有不同的笛卡尔树形？\n\n$$\n\\exists w:\\mathbb N\\to\\Sigma_4,\\quad\n\\forall i,h\\in\\mathbb N,\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne\\operatorname{CT}(w[i+h..i+2h)).\n$$\n\n阈值限制的是半长。被禁止的因子总长为 $2h\\ge 6$。",
+          "title": "四元字母表上是否存在无限 3+ 笛卡尔树平方自由词？",
+          "value": "肯定答案将说明四个有序字母足以避开半长至少为三的所有笛卡尔树平方。否定答案将通过保序重标记同时排除三元字母表上的见证词。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hiroki Shibata",
+          "Takuya Mieno",
+          "Dominik Köppl",
+          "Shunsuke Inenaga"
+        ],
+        "locator": "arXiv:2607.00674v2, Table 1, Cartesian-Tree Equivalence, σ = 4 and ℓ = 3 (PDF p. 2). Table 2 traces the cell to the σ = 3 experiment (PDF p. 11).",
+        "path": "README.md",
+        "prior_credit": "Shibata, Mieno, Köppl, and Inenaga explicitly mark the quaternary cell as open with a question mark in Table 1. An order-preserving injection from three letters to four keeps every minimum position and every shape, so the ternary existence conjecture in Table 2 implies this target. The quaternary dash records this conditional implication.",
+        "revision": "1988112bbf36baa3b9f4acf96b659ab71b1d91e0",
+        "sha256": "8031866de1155bc9c1b4a0c93f8c2d743cc35227c3131f1d9d39ecfee07e161f"
+      },
+      "state": "preparing",
+      "target_digest": "73f5b592acdae86d156c785a9026a0c2348374c3e3eeb9b34badb93b3478689c"
+    }
+  }
 }
